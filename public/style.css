@@ -1,0 +1,1380 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Montserrat:wght@400;600;700;800;900&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #060d10;
+  color: #ffffff;
+  font-family: 'Montserrat', sans-serif;
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* =====================================================================
+   FASE 1: CENA DE INTRODUÇÃO (FLORESTA + CABEÇA SEGUINDO CURSOR)
+   ===================================================================== */
+
+.top-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 26px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 20;
+}
+
+.brand {
+  font-family: 'Cinzel', serif;
+  font-weight: 900;
+  font-size: 1.15rem;
+  letter-spacing: 2px;
+  color: #f4d6e4;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+}
+
+.nav-links a {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  transition: color 0.2s, text-shadow 0.2s;
+}
+
+.nav-links a:hover {
+  color: #5ef2d6;
+  text-shadow: 0 0 12px rgba(94, 242, 214, 0.8);
+}
+
+.contact-pill {
+  background: rgba(10, 22, 28, 0.65);
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  color: #fff;
+  padding: 8px 26px;
+  border-radius: 999px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: all 0.25s ease;
+}
+
+.contact-pill:hover {
+  border-color: #5ef2d6;
+  box-shadow: 0 0 15px rgba(94, 242, 214, 0.4);
+}
+
+.scene-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.75s ease;
+}
+
+.scene-container.zoom-out {
+  transform: scale(1.45);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.layer-bg {
+  position: absolute;
+  inset: -4%;
+  z-index: 1;
+  will-change: transform;
+  background-color: #08151d;
+}
+
+.bg-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  filter: brightness(0.92) contrast(1.06);
+  user-select: none;
+  pointer-events: none;
+}
+
+.forest-vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(5, 12, 18, 0.82) 0%,
+    rgba(5, 12, 18, 0.4) 48%,
+    rgba(5, 12, 18, 0.08) 100%
+  );
+  pointer-events: none;
+}
+
+#particles-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.character-stage {
+  position: absolute;
+  right: -2%;
+  bottom: 0;
+  height: 84vh;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  pointer-events: none;
+  perspective: 1200px;
+}
+
+.character-rig {
+  position: relative;
+  height: 84vh;
+  aspect-ratio: 896 / 1200;
+  animation: idleBreathe 4.2s ease-in-out infinite;
+}
+
+.char-body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+  user-select: none;
+  filter: drop-shadow(0 0 28px rgba(255, 120, 180, 0.35));
+}
+
+.char-head {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  user-select: none;
+  transform-origin: 48% 55%;
+  will-change: transform;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.35));
+}
+
+@keyframes idleBreathe {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.intro-ui {
+  position: absolute;
+  left: 6%;
+  top: 52%;
+  transform: translateY(-50%);
+  z-index: 4;
+  max-width: 520px;
+}
+
+.subtitle {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 3.5px;
+  color: #e2e8f0;
+  margin-bottom: 14px;
+}
+
+.main-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(2.1rem, 3.8vw, 3.5rem);
+  line-height: 1.08;
+  font-weight: 900;
+  color: #ffffff;
+  text-shadow: 0 8px 28px rgba(0, 0, 0, 0.85);
+  margin-bottom: 30px;
+}
+
+.rpg-btn {
+  background: linear-gradient(135deg, #ff3b8d 0%, #c9226b 100%);
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  padding: 16px 38px;
+  cursor: pointer;
+  transform: skewX(-14deg);
+  box-shadow: 0 10px 30px rgba(255, 59, 141, 0.45);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.rpg-btn span {
+  display: inline-block;
+  transform: skewX(14deg);
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: 1.5px;
+}
+
+.rpg-btn:hover {
+  transform: skewX(-14deg) scale(1.05);
+  box-shadow: 0 14px 36px rgba(255, 59, 141, 0.75);
+}
+
+.scroll-hint {
+  margin-top: 12px;
+  margin-left: 36px;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* =====================================================================
+   FASE 2: LOJA ESTILO STEAM (BARRA AZUL + MEGA-MENUS + VITRINE + BOTÃO DE VOLTAR)
+   ===================================================================== */
+
+.store-world {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at top, #1f3349 0%, #1b2838 55%, #171a21 100%);
+  color: #c7d5e0;
+  z-index: 30;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(25px);
+  transition: opacity 0.55s ease 0.1s, transform 0.55s ease 0.1s;
+  overflow-y: auto;
+}
+
+.store-world.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* 1. Cabeçalho Global Steam (#171a21) */
+.steam-global-header {
+  background-color: #171a21;
+  padding: 0.85rem 1.5rem;
+  border-bottom: 1px solid #0e1217;
+}
+
+.steam-header-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.steam-left-nav {
+  display: flex;
+  align-items: center;
+  gap: 2.2rem;
+}
+
+.steam-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 900;
+  font-size: 1.15rem;
+  color: #c7d5e0;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+}
+
+.steam-main-links {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.global-link {
+  background: none;
+  border: none;
+  color: #dcdedf;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 0.88rem;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  padding-bottom: 4px;
+  border-bottom: 3px solid transparent;
+  transition: color 0.2s;
+}
+
+.global-link:hover {
+  color: #ffffff;
+}
+
+.global-link.active {
+  color: #1a9fff;
+  border-bottom-color: #1a9fff;
+}
+
+.steam-right-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.btn-install-steam {
+  background-color: #5c7e10;
+  color: #e5e4dc;
+  border: none;
+  padding: 0.35rem 0.75rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-install-steam:hover {
+  background-color: #75a114;
+  color: #ffffff;
+}
+
+.link-login {
+  background: none;
+  border: none;
+  color: #b8b6b4;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.link-login:hover {
+  color: #ffffff;
+}
+
+/* 2. Barra Azul de Navegação da Loja + Mega-Menus */
+.store-nav-wrapper {
+  max-width: 1080px;
+  margin: 1.25rem auto 0;
+  padding: 0 1rem;
+  position: relative;
+  z-index: 45;
+}
+
+.steam-store-bar {
+  background: linear-gradient(90deg, rgba(62, 103, 150, 0.92) 11%, rgba(58, 120, 177, 0.85) 50%, rgba(15, 33, 110, 0.95) 100%);
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.55);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.35rem 0.5rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.store-dropdown-triggers {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.dropdown-trigger {
+  background: transparent;
+  border: none;
+  color: #e5e4dc;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.55rem 0.95rem;
+  cursor: pointer;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  transition: background 0.2s, color 0.2s;
+}
+
+.dropdown-trigger:hover,
+.dropdown-trigger.active {
+  background: linear-gradient(90deg, rgba(33, 162, 255, 0.35) 0%, rgba(50, 50, 51, 0.35) 100%);
+  color: #ffffff;
+}
+
+.steam-search-box {
+  display: flex;
+  align-items: center;
+  background-color: #316282;
+  border: 1px solid rgba(0, 0, 0, 0.45);
+  border-radius: 3px;
+  padding: 2px;
+}
+
+.steam-search-box input {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.82rem;
+  font-style: italic;
+  padding: 0.35rem 0.65rem;
+  width: 210px;
+  outline: none;
+}
+
+.steam-search-box input::placeholder {
+  color: #0e1c25;
+  font-weight: 600;
+}
+
+.steam-search-box button {
+  background-color: #54a5d4;
+  border: none;
+  color: #171a21;
+  padding: 0.35rem 0.55rem;
+  border-radius: 2px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+/* Mega-Menus Flutuantes */
+.mega-menu-container {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  top: 100%;
+  background: linear-gradient(180deg, #213b54 0%, #172330 100%);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.85);
+  border-top: 1px solid #4f94bc;
+  z-index: 50;
+}
+
+.mega-panel {
+  display: none;
+  padding: 1.5rem;
+  gap: 1.75rem;
+}
+
+.mega-panel.open {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.mega-col-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 220px;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  padding-right: 1.25rem;
+}
+
+.mega-link-item {
+  background: transparent;
+  border: none;
+  text-align: left;
+  color: #ffffff;
+  font-family: 'Montserrat', sans-serif;
+  padding: 0.45rem 0.6rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border-radius: 4px;
+}
+
+.mega-link-item:hover {
+  background: rgba(102, 192, 244, 0.2);
+}
+
+.mega-link-item strong {
+  font-size: 0.85rem;
+}
+
+.mega-link-item span {
+  font-size: 0.72rem;
+  color: #8f98a0;
+}
+
+.mega-col-banners {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  flex: 1;
+  min-width: 240px;
+}
+
+.mega-banner-card {
+  height: 95px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 4px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.mega-banner-card:hover {
+  transform: scale(1.02);
+  border-color: #66c0f4;
+}
+
+.mega-banner-card span {
+  background: #ffffff;
+  color: #171a21;
+  font-weight: 900;
+  font-size: 0.82rem;
+  padding: 0.5rem 1.1rem;
+  letter-spacing: 0.5px;
+}
+
+.mega-col-lists {
+  display: flex;
+  gap: 2rem;
+}
+
+.mega-col-lists h4,
+.mega-col-recs h4,
+.mega-full h4 {
+  font-size: 0.72rem;
+  color: #4f94bc;
+  letter-spacing: 1px;
+  margin-bottom: 0.65rem;
+}
+
+.mega-col-lists ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.mega-col-lists li {
+  font-size: 0.8rem;
+  color: #c7d5e0;
+  cursor: pointer;
+}
+
+.mega-col-lists li:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* Mega-menu Recomendações */
+.mega-col-recs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-width: 280px;
+}
+
+.rec-mini-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: rgba(0, 0, 0, 0.25);
+  padding: 0.4rem;
+  cursor: pointer;
+}
+
+.rec-mini-card:hover {
+  background: rgba(102, 192, 244, 0.2);
+}
+
+.rec-mini-card img {
+  width: 90px;
+  height: 46px;
+  object-fit: cover;
+}
+
+.rec-mini-card strong {
+  display: block;
+  font-size: 0.8rem;
+  color: #ffffff;
+}
+
+.rec-mini-card span {
+  font-size: 0.75rem;
+  color: #c7d5e0;
+}
+
+.rec-free {
+  color: #a4d007 !important;
+  font-weight: 700;
+}
+
+.discount-badge {
+  background: #4c6b22;
+  color: #beee11;
+  font-style: normal;
+  font-weight: 800;
+  padding: 1px 4px;
+}
+
+.mega-col-calendar {
+  flex: 1;
+  min-width: 240px;
+  background: rgba(0, 0, 0, 0.22);
+  padding: 1.25rem;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.novidade-tag {
+  align-self: flex-end;
+  background: #a4d007;
+  color: #171a21;
+  font-size: 0.68rem;
+  font-weight: 900;
+  padding: 2px 6px;
+}
+
+.mega-col-calendar p {
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+/* Mega-menu Categorias */
+.mega-full {
+  width: 100%;
+}
+
+.cat-cards-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.cat-visual-card {
+  height: 95px;
+  background-size: cover;
+  background-position: center;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.2s;
+}
+
+.cat-visual-card:hover {
+  transform: translateY(-3px);
+}
+
+.cat-visual-card span {
+  background: #ffffff;
+  color: #171a21;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: 0.75rem;
+  padding: 0.45rem 0.85rem;
+}
+
+.cat-pills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.cat-pills-row button {
+  background: rgba(102, 192, 244, 0.15);
+  border: none;
+  color: #66c0f4;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.4rem 0.75rem;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.cat-pills-row button:hover {
+  background: #66c0f4;
+  color: #171a21;
+}
+
+/* Mega-menu Azuis (Maneiras de jogar / Secções especiais) */
+.mega-blue-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  flex: 1;
+}
+
+.blue-tile {
+  background: linear-gradient(135deg, #2d73ff 0%, #1a9fff 100%);
+  border: none;
+  color: #ffffff;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 0.82rem;
+  padding: 1.35rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.blue-tile.wide {
+  grid-column: span 2;
+}
+
+.blue-tile:hover {
+  filter: brightness(1.1);
+}
+
+/* 3. Conteúdo da Loja */
+.steam-page-container {
+  max-width: 1080px;
+  margin: 1.75rem auto 4rem;
+  padding: 0 1rem;
+}
+
+.page-view {
+  display: none;
+}
+
+.page-view.active {
+  display: block;
+}
+
+.section-heading-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.85rem;
+}
+
+.section-heading-row h3 {
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #ffffff;
+}
+
+.active-filter-badge {
+  font-size: 0.78rem;
+  color: #66c0f4;
+}
+
+/* Carrossel Estilo Steam */
+.steam-featured-box {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  background-color: #0f1922;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.65);
+  min-height: 340px;
+}
+
+.featured-main-media img {
+  width: 100%;
+  height: 100%;
+  max-height: 360px;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.featured-side-panel {
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(180deg, #0b131b 0%, #13212e 100%);
+}
+
+.featured-side-panel h2 {
+  font-size: 1.45rem;
+  color: #ffffff;
+}
+
+.feat-thumbs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+}
+
+.feat-thumbs img {
+  width: 100%;
+  height: 62px;
+  object-fit: cover;
+  object-position: top center;
+  opacity: 0.8;
+  transition: opacity 0.2s;
+}
+
+.feat-thumbs img:hover {
+  opacity: 1;
+}
+
+.feat-status {
+  font-size: 0.8rem;
+  color: #66c0f4;
+}
+
+.feat-bottom-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.75rem;
+}
+
+.feat-price-tag {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.2));
+  border: none;
+  color: #ffffff;
+  font-size: 1.6rem;
+  padding: 1.5rem 0.75rem;
+  cursor: pointer;
+  z-index: 5;
+}
+
+.carousel-arrow.left { left: -42px; }
+.carousel-arrow.right { right: -42px; }
+.carousel-arrow:hover { background: rgba(102, 192, 244, 0.35); }
+
+/* Grade de Cards de Jogos */
+.steam-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1.25rem;
+}
+
+.steam-game-card {
+  background: linear-gradient(180deg, #1b2838 0%, #2a475e 100%);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.steam-game-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.65);
+}
+
+.steam-game-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.card-content {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.45rem;
+}
+
+.card-genre {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #66c0f4;
+  text-transform: uppercase;
+}
+
+.card-content h4 {
+  font-size: 1.05rem;
+  color: #ffffff;
+}
+
+.card-content p {
+  font-size: 0.82rem;
+  color: #acb9c4;
+  line-height: 1.4;
+  flex: 1;
+}
+
+.card-footer-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.75rem;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 0.45rem 0.65rem;
+}
+
+.price-text {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.price-text.free {
+  color: #a4d007;
+}
+
+/* Botões Steam */
+.btn-steam-green {
+  background: linear-gradient(90deg, #75b022 5%, #588a1b 95%);
+  color: #d2efa9;
+  border: none;
+  padding: 0.5rem 0.95rem;
+  border-radius: 2px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.btn-steam-green:hover {
+  background: linear-gradient(90deg, #8ed629 5%, #6aa621 95%);
+  color: #ffffff;
+}
+
+.btn-steam-green:disabled {
+  background: #3c5a75;
+  color: #94a3b8;
+  cursor: default;
+}
+
+.btn-steam-bright {
+  background: linear-gradient(90deg, #06bfff 0%, #2d73ff 100%);
+  color: #ffffff;
+  border: none;
+  padding: 0.65rem 1.2rem;
+  border-radius: 2px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.btn-outline-steam {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  padding: 0.35rem 0.75rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.btn-outline-steam:hover {
+  border-color: #ffffff;
+}
+
+.btn-danger {
+  background-color: #b91c1c;
+  color: #ffffff;
+  border: none;
+  padding: 0.6rem 1.1rem;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Autenticação e Sobre */
+.auth-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.steam-auth-box {
+  background-color: #171a21;
+  padding: 1.75rem;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.steam-auth-box h3 {
+  color: #ffffff;
+  font-size: 1.15rem;
+}
+
+.steam-auth-box label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #1999ff;
+}
+
+.steam-auth-box input {
+  background-color: #32353c;
+  border: 1px solid #32353c;
+  color: #ffffff;
+  padding: 0.65rem;
+  border-radius: 2px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.feedback-msg {
+  margin-top: 1rem;
+  color: #a4d007;
+  font-weight: 700;
+}
+
+.sub-info-text {
+  margin-bottom: 1.25rem;
+  font-size: 0.9rem;
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.78);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 90;
+}
+
+.modal-card {
+  background-color: #171a21;
+  border-top: 3px solid #1a9fff;
+  padding: 1.75rem;
+  max-width: 420px;
+  width: 90%;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media (max-width: 900px) {
+  .steam-featured-box { grid-template-columns: 1fr; }
+  .carousel-arrow { display: none; }
+  .auth-grid { grid-template-columns: 1fr; }
+}
+
+.btn-voltar-inicio {
+  background-color: rgba(255, 59, 141, 0.2);
+  border: 1.5px solid #ff3b8d;
+  color: #ffffff;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 0.78rem;
+  letter-spacing: 0.5px;
+  padding: 0.4rem 0.9rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-voltar-inicio:hover {
+  background-color: #ff3b8d;
+  box-shadow: 0 0 12px rgba(255, 59, 141, 0.6);
+}
+
+
+/* =====================================================================
+   PARTE DA LOGO
+   ===================================================================== */
+
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-logo-img {
+  height: 80px;
+  width: auto;
+  object-fit: contain;
+}
+
+.steam-logo-img {
+  height: 80px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* =====================================================================
+   PÁGINAS SEPARADAS: LOGIN.HTML E CADASTRO.HTML (ESTILO STEAM)
+   ===================================================================== */
+
+body.auth-page-body {
+  overflow-y: auto;
+  height: auto;
+  min-height: 100vh;
+  background-color: #171a21;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Tela de Login */
+.steam-login-hero {
+  flex: 1;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 3rem 1rem;
+}
+
+.steam-login-wrapper {
+  width: 100%;
+  max-width: 700px;
+}
+
+.steam-login-heading {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 1.5rem;
+}
+
+.steam-login-card {
+  background-color: #181a21;
+  padding: 2rem 2.25rem;
+  border-radius: 4px;
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 2rem;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+}
+
+.steam-login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.label-blue {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #1999ff;
+  letter-spacing: 0.5px;
+}
+
+.label-gray {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #afafaf;
+  margin-top: 0.4rem;
+}
+
+.steam-login-form input[type="email"],
+.steam-login-form input[type="password"] {
+  background-color: #32353c;
+  border: 1px solid #32353c;
+  color: #ffffff;
+  padding: 0.7rem;
+  border-radius: 2px;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.steam-login-form input:focus {
+  border-color: #1999ff;
+}
+
+.steam-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: #afafaf;
+  margin: 0.35rem 0;
+  cursor: pointer;
+}
+
+.btn-steam-gradient {
+  background: linear-gradient(90deg, #06bfff 0%, #2d73ff 100%);
+  color: #ffffff;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 2px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  margin-top: 0.5rem;
+}
+
+.btn-steam-gradient:hover {
+  filter: brightness(1.1);
+}
+
+.steam-help-link {
+  text-align: center;
+  font-size: 0.78rem;
+  color: #afafaf;
+  margin-top: 0.75rem;
+}
+
+.steam-qr-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.75rem;
+}
+
+.oc-badge-box {
+  width: 190px;
+  height: 200px;
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+.oc-badge-box img {
+  width: 120%;
+  height: 142%;
+  object-fit: contain; /* Garante que a imagem apareça 100% inteira, sem cortes */
+  border-radius: 6px;
+}
+
+.steam-qr-side p {
+  font-size: 0.75rem;
+  color: #8f98a0;
+  line-height: 1.4;
+}
+
+/* Rodapé do Login ("Primeira vez?") */
+.steam-login-footer {
+  background-color: #181a21;
+  padding: 2.25rem 1rem;
+  border-top: 1px solid #2a2e38;
+  display: flex;
+  justify-content: center;
+}
+
+.footer-cta-box {
+  max-width: 620px;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  text-align: center;
+}
+
+.footer-cta-box h3 {
+  font-size: 1.1rem;
+  color: #ffffff;
+  margin-bottom: 0.75rem;
+}
+
+.footer-cta-box p {
+  font-size: 0.82rem;
+  color: #b8b6b4;
+  max-width: 280px;
+}
+
+.btn-steam-blue-solid {
+  display: inline-block;
+  background: linear-gradient(90deg, #06bfff 0%, #2d73ff 100%);
+  color: #ffffff;
+  text-decoration: none;
+  border: none;
+  padding: 0.6rem 1.4rem;
+  border-radius: 2px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+/* Tela de Cadastro */
+.steam-register-main {
+  flex: 1;
+  background-size: cover;
+  background-position: center;
+  padding: 3rem 10%;
+}
+
+.steam-register-container {
+  max-width: 420px;
+}
+
+.steam-register-title {
+  font-size: 2rem;
+  font-weight: 400;
+  letter-spacing: 2px;
+  color: #ffffff;
+  margin-bottom: 1.75rem;
+}
+
+.steam-register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.steam-register-form label {
+  font-size: 0.82rem;
+  color: #b8b6b4;
+  margin-top: 0.35rem;
+}
+
+.steam-register-form input[type="text"],
+.steam-register-form input[type="email"],
+.steam-register-form input[type="password"],
+.steam-register-form select {
+  background-color: #32353c;
+  border: 1px solid #32353c;
+  color: #ffffff;
+  padding: 0.65rem;
+  border-radius: 2px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.9rem;
+}
+
+.human-check-box {
+  background-color: #22252b;
+  border: 1px solid #3d424d;
+  padding: 0.85rem 1rem;
+  border-radius: 3px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0.75rem 0;
+}
+
+.captcha-brand {
+  font-size: 0.72rem;
+  color: #8f98a0;
+}
+
+.terms-check strong {
+  color: #ffffff;
+}
+
+.btn-continuar {
+  align-self: flex-start;
+  padding: 0.7rem 2.5rem;
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 720px) {
+  .steam-login-card { grid-template-columns: 1fr; }
+  .footer-cta-box { flex-direction: column; }
+}

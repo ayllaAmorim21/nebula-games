@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar Sessão — Nebula Games</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page-body">
+
+  <!-- Topo Global Steam -->
+  <header class="steam-global-header">
+    <div class="steam-header-inner">
+      <div class="steam-left-nav">
+        <a href="index.html" class="steam-logo" style="text-decoration: none;">
+          <span class="logo-icon">⚔️</span>
+          <span class="logo-text">NEBULA GAMES</span>
+        </a>
+        <nav class="steam-main-links">
+          <a href="index.html" class="global-link" style="text-decoration: none;">LOJA</a>
+          <a href="index.html#biblioteca" class="global-link" style="text-decoration: none;">BIBLIOTECA</a>
+          <a href="index.html#sobre" class="global-link" style="text-decoration: none;">SOBRE</a>
+        </nav>
+      </div>
+      <div class="steam-right-actions">
+        <a href="cadastro.html" class="link-login" style="text-decoration: none;">criar conta</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Fundo com mosaico escuro + Cartão Central de Login -->
+  <main class="steam-login-hero" style="background-image: linear-gradient(rgba(18, 22, 29, 0.88), rgba(23, 26, 33, 0.96)), url('images/cenario.jfif');">
+    <div class="steam-login-wrapper">
+      <h1 class="steam-login-heading">Iniciar sessão</h1>
+
+      <div class="steam-login-card">
+        <!-- Coluna Esquerda: Formulário -->
+        <form id="form-login-page" class="steam-login-form">
+          <label for="login-email" class="label-blue">INICIAR SESSÃO COM O E-MAIL DA CONTA</label>
+          <input type="email" id="login-email" name="email" required>
+
+          <label for="login-senha" class="label-gray">SENHA</label>
+          <input type="password" id="login-senha" name="senha" required>
+
+          <label class="steam-checkbox">
+            <input type="checkbox" name="lembrar" checked>
+            <span>Lembre-me</span>
+          </label>
+
+          <button type="submit" class="btn-steam-gradient">Iniciar sessão</button>
+          <p id="auth-feedback" class="feedback-msg"></p>
+          <a href="cadastro.html" class="steam-help-link">Não consigo iniciar a sessão / Criar uma conta</a>
+        </form>
+
+        <!-- Coluna Direita: Acesso Rápido / Destaque OC -->
+        <div class="steam-qr-side">
+          <div class="oc-badge-box">
+            <img src="../public/images/minha_kitsune_oficial.jfif" alt="Mascote Nebula">
+          </div>
+          <p>Entre na sua conta para resgatar jogos gratuitos e salvar tudo na sua Biblioteca.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Rodapé "Primeira vez na Nebula?" -->
+  <section class="steam-login-footer">
+    <div class="footer-cta-box">
+      <div>
+        <h3>Primeira vez na Nebula Games?</h3>
+        <a href="cadastro.html" class="btn-steam-blue-solid">Cadastrar-se</a>
+      </div>
+      <p>É gratuito e fácil. Descubra jogos gratuitos e aventuras épicas para jogar quando quiser.</p>
+    </div>
+  </section>
+
+  <script src="auth.js"></script>
+</body>
+</html>

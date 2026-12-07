@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastrar-se — Nebula Games</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page-body">
+
+  <!-- Topo Global Steam -->
+  <header class="steam-global-header">
+    <div class="steam-header-inner">
+      <div class="steam-left-nav">
+        <a href="index.html" class="steam-logo" style="text-decoration: none;">
+          <span class="logo-icon">⚔️</span>
+          <span class="logo-text">NEBULA GAMES</span>
+        </a>
+        <nav class="steam-main-links">
+          <a href="index.html" class="global-link" style="text-decoration: none;">LOJA</a>
+          <a href="index.html#biblioteca" class="global-link" style="text-decoration: none;">BIBLIOTECA</a>
+          <a href="index.html#sobre" class="global-link" style="text-decoration: none;">SOBRE</a>
+        </nav>
+      </div>
+      <div class="steam-right-actions">
+        <a href="login.html" class="link-login" style="text-decoration: none;">iniciar sessão</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Área de Cadastro -->
+  <main class="steam-register-main" style="background-image: linear-gradient(90deg, rgba(27, 40, 56, 0.96) 45%, rgba(27, 40, 56, 0.85) 100%), url('images/cenario.jfif');">
+    <div class="steam-register-container">
+      <h1 class="steam-register-title">CADASTRAR-SE</h1>
+
+      <form id="form-cadastro-page" class="steam-register-form">
+        <label for="cad-nome">Nome de jogador</label>
+        <input type="text" id="cad-nome" name="nome" minlength="3" required>
+
+        <label for="cad-email">Endereço de e-mail</label>
+        <input type="email" id="cad-email" name="email" required>
+
+        <label for="cad-email-confirm">Confirme o seu endereço de e-mail</label>
+        <input type="email" id="cad-email-confirm" name="emailConfirm" required>
+
+        <label for="cad-senha">Crie uma senha (mínimo 8 caracteres)</label>
+        <input type="password" id="cad-senha" name="senha" minlength="8" required>
+
+        <label for="cad-pais">País de residência</label>
+        <select id="cad-pais" name="pais">
+          <option value="Brasil" selected>Brasil</option>
+          <option value="Portugal">Portugal</option>
+          <option value="Outro">Outro</option>
+        </select>
+
+        <!-- Caixa estilo Captcha -->
+        <div class="human-check-box">
+          <label class="steam-checkbox">
+            <input type="checkbox" id="check-humano" required>
+            <span>Sou humano</span>
+          </label>
+          <span class="captcha-brand">🛡️ NebulaGuard</span>
+        </div>
+
+        <label class="steam-checkbox terms-check">
+          <input type="checkbox" id="check-termos" required>
+          <span>Tenho 13 anos de idade ou mais e aceito os termos do <strong>Acordo de Assinatura da Nebula Games</strong> e da <strong>Política de Privacidade</strong>.</span>
+        </label>
+
+        <p id="auth-feedback" class="feedback-msg"></p>
+
+        <button type="submit" class="btn-steam-blue-solid btn-continuar">Continuar</button>
+      </form>
+    </div>
+  </main>
+
+  <script src="auth.js"></script>
+</body>
+</html>

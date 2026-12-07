@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nebula Games — Loja Estilo Steam</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ================= FASE 1: CENA DE INTRODUÇÃO (FLORESTA) ================= -->
+  <section id="intro-scene" class="scene-container">
+    
+    <header class="top-nav">
+      <div class="brand">
+        <img src="images/Logo_Neon.png" alt="Logo Nebula Games" class="brand-logo-img">
+        <span>NEBULA GAMES</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#" data-jump="loja">loja</a>
+        <a href="#" data-jump="biblioteca">biblioteca</a>
+        <a href="login.html">conta</a>
+        <a href="#" data-jump="sobre">sobre</a>
+      </nav>
+      <a href="login.html" class="contact-pill" id="top-auth-pill" style="text-decoration: none;">iniciar sessão</a>
+    </header>
+
+    <div class="layer layer-bg" id="layer-bg">
+      <img src="images/cenario.jfif" alt="Cenário Floresta Encantada" class="bg-image">
+      <div class="forest-vignette"></div>
+    </div>
+
+    <canvas id="particles-canvas"></canvas>
+
+    <div class="character-stage">
+      <div class="character-rig" id="character-rig">
+        <img src="images/corpo.png" alt="Corpo Mascote" class="char-part char-body">
+        <img src="images/cabeça.png" alt="Cabeça Mascote" class="char-part char-head" id="char-head">
+      </div>
+    </div>
+
+    <div class="intro-ui">
+      <span class="subtitle">BEM-VINDO À NEBULA GAMES</span>
+      <h1 class="main-title">EXPLORE <br>MUNDOS / JOGOS<br>& MUITO MAIS</h1>
+      
+      <button id="enter-btn" class="rpg-btn">
+        <span>ENTRAR NA LOJA</span>
+      </button>
+      <p class="scroll-hint">ou role o scroll</p>
+    </div>
+
+    <button type="button" class="btn-voltar-inicio" id="back-intro-btn">← Voltando ao Mundo!</button>
+
+  </section>
+
+  <!-- ================= FASE 2: LOJA ESTILO STEAM ================= -->
+  <main id="store-world" class="store-world">
+    
+    <!-- 1. TOPO GLOBAL ESTILO STEAM -->
+    <header class="steam-global-header">
+      <div class="steam-header-inner">
+        <div class="steam-left-nav">
+          <div class="steam-logo" id="logo-home" data-view="loja">
+            <img src="images/Logo_Neon.png" alt="Logo Nebula Games" class="steam-logo-img">
+            <span class="logo-text">NEBULA GAMES</span>
+          </div>
+          <nav class="steam-main-links">
+            <button type="button" class="global-link active" data-view="loja">LOJA</button>
+            <button type="button" class="global-link" data-view="biblioteca">BIBLIOTECA (<span id="lib-count">0</span>)</button>
+            <button type="button" class="global-link" data-view="sobre">SOBRE</button>
+            <button type="button" class="global-link back-intro-btn">FLORESTA</button>
+          </nav>
+        </div>
+
+        <div class="steam-right-actions">
+          <button type="button" class="btn-install-steam" data-view="biblioteca">⬇ Minha Biblioteca</button>
+          <a href="login.html" class="link-login" id="header-auth-btn" style="text-decoration: none;">iniciar sessão</a>
+          <span style="color: #4f545c; font-size: 0.75rem;">|</span>
+          <a href="cadastro.html" class="link-login" style="text-decoration: none;">cadastrar-se</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. BARRA AZUL DA LOJA COM MEGA-MENUS DROPDOWN + BUSCA -->
+    <div class="store-nav-wrapper">
+      <nav class="steam-store-bar" id="steam-store-bar">
+        <div class="store-dropdown-triggers">
+          <button type="button" class="dropdown-trigger" data-menu="explorar">Explorar ⌄</button>
+          <button type="button" class="dropdown-trigger" data-menu="recomendacoes">Recomendações ⌄</button>
+          <button type="button" class="dropdown-trigger" data-menu="categorias">Categorias ⌄</button>
+          <button type="button" class="dropdown-trigger" data-menu="maneiras">Maneiras de jogar ⌄</button>
+          <button type="button" class="dropdown-trigger" data-menu="especiais">Secções especiais ⌄</button>
+        </div>
+
+        <form id="steam-search-form" class="steam-search-box">
+          <input type="search" id="campo-busca" placeholder="Procurar na loja">
+          <button type="submit" aria-label="Buscar">🔍</button>
+        </form>
+      </nav>
+
+      <!-- PAINÉIS MEGA-MENU FLUTUANTES -->
+      <div class="mega-menu-container" id="mega-menu-container">
+        
+        <!-- MENU: EXPLORAR -->
+        <div class="mega-panel" id="menu-explorar">
+          <div class="mega-col-links">
+            <button type="button" class="mega-link-item" data-filter-type="todos">
+              <strong>Início</strong>
+              <span>Voltar à vitrine principal</span>
+            </button>
+            <button type="button" class="mega-link-item" data-filter-type="todos">
+              <strong>Novos lançamentos</strong>
+              <span>Explora conteúdo novo na Nebula</span>
+            </button>
+            <button type="button" class="mega-link-item" data-filter-type="pagos">
+              <strong>Próximos lançamentos</strong>
+              <span>Vê o que está no calendário</span>
+            </button>
+            <button type="button" class="mega-link-item" data-filter-type="todos">
+              <strong>Todas as tabelas e estatísticas</strong>
+              <span>Os jogos mais populares da semana</span>
+            </button>
+          </div>
+
+          <div class="mega-col-banners">
+            <div class="mega-banner-card" data-filter-type="pagos" style="background-image: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)), url('images/cronicas-do-reino-esquecido_capa.jpg');">
+              <span>OS MAIS VENDIDOS</span>
+            </div>
+            <div class="mega-banner-card" data-filter-type="gratis" style="background-image: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)), url('images/01_capa_arena_da_queda_estelar.png');">
+              <span>DESCONTOS E EVENTOS</span>
+            </div>
+          </div>
+
+          <div class="mega-col-lists">
+            <div>
+              <h4>OS LINKS MAIS POPULARES</h4>
+              <ul>
+                <li data-filter-type="gratis">Grátis para Jogar</li>
+                <li data-filter-type="gratis">Demos</li>
+                <li data-filter-type="todos">Notícias e atualizações</li>
+                <li data-filter-type="todos">Loja de Pontos</li>
+              </ul>
+            </div>
+            <div>
+              <h4>A MINHA CONTA</h4>
+              <ul>
+                <li onclick="window.location.href='login.html'">Iniciar Sessão</li>
+                <li onclick="window.location.href='cadastro.html'">Criar Nova Conta</li>
+                <li data-view="biblioteca">Minha Biblioteca</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- MENU: RECOMENDAÇÕES -->
+        <div class="mega-panel" id="menu-recomendacoes">
+          <div class="mega-col-recs">
+            <h4>OS MAIS VENDIDOS</h4>
+            <div class="rec-mini-card" data-filter-genre="RPG">
+              <img src="images/cronicas-do-reino-esquecido_capa.jpg" alt="Crônicas do Reino Esquecido">
+              <div>
+                <strong>Crônicas do Reino Esquecido</strong>
+                <span>R$ 32,80</span>
+              </div>
+            </div>
+            <div class="rec-mini-card" data-filter-genre="Ação">
+              <img src="images/sombras-de-aethrlgard-capa.jpg" alt="Sombras de Aethelgard">
+              <div>
+                <strong>Sombras de Aethelgard</strong>
+                <span>R$ 59,90</span>
+              </div>
+            </div>
+            <div class="rec-mini-card" data-filter-genre="Indie">
+              <img src="images/alem-do-silencio-capa.jpg" alt="Além do Silêncio">
+              <div>
+                <strong>Além do Silêncio</strong>
+                <span>R$ 34,90</span>
+              </div>
+            </div>
+            <div class="rec-mini-card" data-filter-genre="Estratégia">
+              <img src="images/imperio-das-sombras-capa.jpg" alt="Império das Sombras">
+              <div>
+                <strong>Império das Sombras</strong>
+                <span>R$ 59,90</span>
+              </div>
+            </div>
+            <div class="rec-mini-card" data-filter-genre="JRPG">
+              <img src="images/01_capa_ecos_de_sakura.png" alt="Ecos de Sakura">
+              <div>
+                <strong>Ecos de Sakura</strong>
+                <span>R$ 119,90</span>
+              </div>
+            </div>
+            <div class="rec-mini-card" data-filter-genre="Anime">
+              <img src="images/guerreiros_celestiais-capa.jpg" alt="Guerreiros Celestiais">
+              <div>
+                <strong>Guerreiros Celestiais</strong>
+                <span>R$ 99,90</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mega-col-calendar">
+            <span class="novidade-tag">NOVIDADE!</span>
+            <h3>📅 Calendário pessoal</h3>
+            <p>Explora uma lista personalizada de jogos que foram lançados recentemente ou que serão lançados em breve.</p>
+            <button type="button" class="btn-steam-bright" data-filter-type="todos">Explorar o meu calendário →</button>
+          </div>
+
+          <div class="mega-col-lists">
+            <div>
+              <h4>DESCOBERTA</h4>
+              <ul>
+                <li data-filter-type="todos">A tua Fila de Descoberta</li>
+                <li data-filter-type="todos">Recomendações da Comunidade</li>
+                <li data-filter-type="gratis">Recomendador Interativo</li>
+                <li data-filter-type="pagos">DLCs para ti</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- MENU: CATEGORIAS -->
+        <div class="mega-panel" id="menu-categorias">
+          <div class="mega-full">
+            <h4>AS TUAS CATEGORIAS PRINCIPAIS</h4>
+            <div class="cat-cards-row">
+              <button type="button" class="cat-visual-card" data-filter-genre="Estratégia" style="background-image: url('images/imperio-das-sombras-capa.jpg');"><span>ESTRATÉGIA</span></button>
+              <button type="button" class="cat-visual-card" data-filter-genre="RPG" style="background-image: url('images/cronicas-do-reino-esquecido_capa.jpg');"><span>RPG</span></button>
+              <button type="button" class="cat-visual-card" data-filter-genre="Ação" style="background-image: url('images/sombras-de-aethrlgard-capa.jpg');"><span>AÇÃO</span></button>
+              <button type="button" class="cat-visual-card" data-filter-genre="Indie" style="background-image: url('images/alem-do-silencio-capa.jpg');"><span>INDIE</span></button>
+              <button type="button" class="cat-visual-card" data-filter-genre="" style="background-image: url('images/01_capa_ecos_de_sakura.png');"><span>VER TODOS</span></button>
+            </div>
+            <div class="cat-pills-row">
+              <button type="button" data-filter-genre="JRPG">JRPGs</button>
+              <button type="button" data-filter-genre="Hack and Slash">Hack & Slash</button>
+              <button type="button" data-filter-genre="Mundo aberto">Mundo Aberto</button>
+              <button type="button" data-filter-genre="Estratégia por turnos">Estratégia por Turnos</button>
+              <button type="button" data-filter-genre="Anime">Anime</button>
+              <button type="button" data-filter-genre="Indie">Indie</button>
+              <button type="button" data-filter-genre="Estratégia">Estratégia</button>
+              <button type="button" data-filter-type="gratis">Grátis para Jogar</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- MENU: MANEIRAS DE JOGAR -->
+        <div class="mega-panel" id="menu-maneiras">
+          <div class="mega-blue-grid">
+            <button type="button" class="blue-tile" data-filter-type="todos">🎮 COMPATÍVEIS COM COMANDO</button>
+            <button type="button" class="blue-tile" data-filter-type="todos">👥 CO-OP & MULTIPLAYER</button>
+            <button type="button" class="blue-tile" data-filter-type="gratis">🕹️ UM SÓ JOGADOR</button>
+            <button type="button" class="blue-tile" data-filter-type="pagos">📡 REMOTE PLAY</button>
+          </div>
+          <div class="mega-col-lists">
+            <ul>
+              <li data-filter-type="todos">Jogos em LAN</li>
+              <li data-filter-type="todos">Multijogador Local e Party</li>
+              <li data-filter-type="todos">Jogos Competitivos Online</li>
+              <li data-filter-type="todos">Um Só Jogador</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- MENU: SECÇÕES ESPECIAIS -->
+        <div class="mega-panel" id="menu-especiais">
+          <div class="mega-blue-grid">
+            <button type="button" class="blue-tile" data-filter-type="gratis">💿 DEMOS GRATUITAS</button>
+            <button type="button" class="blue-tile" data-filter-type="pagos">⬇️ DLCS E EXPANSÕES</button>
+            <button type="button" class="blue-tile wide" data-filter-type="todos">🏷️ EVENTOS PROMOCIONAIS</button>
+          </div>
+          <div class="mega-col-lists">
+            <ul>
+              <li data-filter-type="todos">Software</li>
+              <li data-filter-type="todos">Bandas sonoras</li>
+              <li data-filter-type="todos">Acesso Antecipado</li>
+              <li data-filter-type="todos">Nebula Next Fest</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ================= CONTEÚDO PRINCIPAL DA LOJA ================= -->
+    <div class="steam-page-container">
+      
+      <!-- VIEW 1: VITRINE (DESTAQUE CARROSSEL + GRADE DE JOGOS) -->
+      <section id="view-loja" class="page-view active">
+        
+        <div class="section-heading-row">
+          <h3>RECOMENDADOS E EM DESTAQUE</h3>
+          <span class="active-filter-badge" id="active-filter-label">Exibindo: Todos os jogos</span>
+        </div>
+
+        <!-- Carrossel Estilo Steam -->
+        <div class="steam-featured-box">
+          <button type="button" class="carousel-arrow left" id="prev-featured">❮</button>
+          
+          <div class="featured-main-media">
+            <img id="feat-main-img" src="images/cronicas-do-reino-esquecido_capa.jpg" alt="Jogo em destaque">
+          </div>
+
+          <div class="featured-side-panel">
+            <h2 id="feat-title">Crônicas do Reino Esquecido</h2>
+            <div class="feat-thumbs">
+              <img src="images/cronicas-do-reino-esquecido_capa.jpg" alt="Capa do jogo em destaque">
+              <img src="images/cronicas-do-reino-esquecido_cena1.jpg" alt="Cena 1 do jogo em destaque">
+              <img src="images/cronicas-do-reino-esquecido_cena2.jpg" alt="Cena 2 do jogo em destaque">
+              <img src="images/cronicas-do-reino-esquecido_cena3.jpg" alt="Cena 3 do jogo em destaque">
+            </div>
+            <p class="feat-status" id="feat-desc">Muito positivas • Aventura RPG</p>
+            <div class="feat-bottom-row">
+              <span class="feat-price-tag" id="feat-price">Grátis para Jogar</span>
+              <button type="button" class="btn-steam-green" id="feat-action-btn">Resgatar</button>
+            </div>
+          </div>
+
+          <button type="button" class="carousel-arrow right" id="next-featured">❯</button>
+        </div>
+
+        <!-- Seção Descontos e Catálogo Completo -->
+        <div class="section-heading-row" style="margin-top: 2rem;">
+          <h3>CATÁLOGO DE JOGOS E EVENTOS</h3>
+          <button type="button" class="btn-outline-steam" id="reset-filters-btn">Limpar filtros</button>
+        </div>
+
+        <div id="vitrine-grid" class="steam-cards-grid"></div>
+      </section>
+
+      <!-- VIEW 2: MINHA BIBLIOTECA -->
+      <section id="view-biblioteca" class="page-view">
+        <div class="section-heading-row">
+          <h3>MINHA BIBLIOTECA DE JOGOS</h3>
+        </div>
+        <p id="biblioteca-msg" class="sub-info-text">Seus jogos gratuitos e pagos aparecerão aqui.</p>
+        <div id="biblioteca-grid" class="steam-cards-grid"></div>
+      </section>
+
+      <!-- VIEW 3: SOBRE -->
+      <section id="view-sobre" class="page-view">
+        <div class="steam-auth-box">
+          <h3>SOBRE A NEBULA GAMES</h3>
+          <p>
+            Plataforma digital inspirada na Steam criada por <strong>Aylla Amorim</strong> como Projeto Integrador Full-Stack 
+            (HTML5, CSS3, JavaScript, Node.js, Express, Prisma ORM e MySQL).
+          </p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- MODAL DE CONFIRMAÇÃO -->
+  <div id="store-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 id="modal-title">Título</h3>
+      <p id="modal-desc">Mensagem</p>
+      <div class="modal-buttons">
+        <button type="button" id="modal-cancel" class="btn-outline-steam">Cancelar</button>
+        <button type="button" id="modal-confirm" class="btn-steam-green">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

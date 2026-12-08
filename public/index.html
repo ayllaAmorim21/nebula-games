@@ -19,7 +19,7 @@
       <nav class="nav-links">
         <a href="#" data-jump="loja">loja</a>
         <a href="#" data-jump="biblioteca">biblioteca</a>
-        <a href="login.html">conta</a>
+        <a href="#" data-jump="perfil">perfil</a>
         <a href="#" data-jump="sobre">sobre</a>
       </nav>
       <a href="login.html" class="contact-pill" id="top-auth-pill" style="text-decoration: none;">iniciar sessão</a>
@@ -67,6 +67,7 @@
           <nav class="steam-main-links">
             <button type="button" class="global-link active" data-view="loja">LOJA</button>
             <button type="button" class="global-link" data-view="biblioteca">BIBLIOTECA (<span id="lib-count">0</span>)</button>
+            <button type="button" class="global-link" data-view="perfil">PERFIL</button>
             <button type="button" class="global-link" data-view="sobre">SOBRE</button>
             <button type="button" class="global-link back-intro-btn">FLORESTA</button>
           </nav>
@@ -147,6 +148,7 @@
                 <li onclick="window.location.href='login.html'">Iniciar Sessão</li>
                 <li onclick="window.location.href='cadastro.html'">Criar Nova Conta</li>
                 <li data-view="biblioteca">Minha Biblioteca</li>
+                <li data-view="perfil">Meu Perfil</li>
               </ul>
             </div>
           </div>
@@ -337,7 +339,198 @@
         <div id="biblioteca-grid" class="steam-cards-grid"></div>
       </section>
 
-      <!-- VIEW 3: SOBRE -->
+      <!-- VIEW 3: PERFIL DO JOGADOR -->
+      <section id="view-perfil" class="page-view">
+        <div class="section-heading-row">
+          <h3>PERFIL DO JOGADOR</h3>
+          <span class="active-filter-badge" id="perfil-status-badge">● Online na Nebula</span>
+        </div>
+
+        <!-- Cartão de Cabeçalho do Perfil Estilo Steam -->
+        <div class="steam-profile-header-card">
+          <div class="profile-avatar-box">
+            <img id="perfil-avatar-preview" src="images/Logo_Neon.png" alt="Avatar do Jogador">
+          </div>
+
+          <div class="profile-main-info">
+            <div class="profile-title-line">
+              <h2 id="perfil-nome-display">Visitante Nebula</h2>
+              <span class="player-title-badge" id="perfil-titulo-display">Explorador Iniciante</span>
+            </div>
+            <p id="perfil-email-display" class="profile-email-text">Inicie sessão para sincronizar sua conta</p>
+            <p id="perfil-bio-display" class="profile-bio-text">Aventureiro explorando os mundos de Nebula Games.</p>
+            <div class="profile-tags-row">
+              <span class="profile-meta-tag">📍 <strong id="perfil-pais-display">Brasil</strong></span>
+              <span class="profile-meta-tag">🎮 Gênero favorito: <strong id="perfil-genero-display">RPG</strong></span>
+              <span class="profile-meta-tag" id="perfil-discord-wrap">💬 <strong id="perfil-discord-display">@jogador_nebula</strong></span>
+            </div>
+          </div>
+
+          <div class="profile-level-card">
+            <div class="level-circle-row">
+              <span>Nível</span>
+              <strong id="perfil-nivel-display">1</strong>
+            </div>
+            <div class="xp-bar-track">
+              <div class="xp-bar-fill" id="perfil-xp-bar" style="width: 25%;"></div>
+            </div>
+            <span class="xp-caption" id="perfil-xp-text">100 / 400 XP</span>
+          </div>
+        </div>
+
+        <!-- Grade em 2 Colunas: Editar Perfil + Amigos & Widgets -->
+        <div class="profile-content-grid">
+          
+          <!-- Coluna Esquerda: Formulário Completo -->
+          <div class="steam-auth-box">
+            <h3>PERSONALIZAR PERFIL</h3>
+            <form id="form-perfil-edit" class="steam-profile-form">
+              
+              <label>FOTO DE PERFIL (ESCOLHER ARQUIVO)</label>
+              <div class="file-upload-row">
+                <label for="perfil-input-file" class="btn-steam-blue-solid file-upload-label">
+                  📁 Escolher imagem...
+                </label>
+                <span id="perfil-file-name" class="file-name-hint">Nenhum arquivo selecionado</span>
+                <input type="file" id="perfil-input-file" accept="image/*" class="hidden">
+                <button type="button" id="perfil-remove-avatar" class="btn-outline-steam">Remover foto</button>
+              </div>
+
+              <label for="perfil-input-nome">NOME DE EXIBIÇÃO</label>
+              <input type="text" id="perfil-input-nome" placeholder="Seu nome de jogador" required>
+
+              <label for="perfil-input-titulo">TÍTULO DE JOGADOR</label>
+              <select id="perfil-input-titulo" class="steam-select-dark">
+                <option value="Explorador Iniciante">Explorador Iniciante</option>
+                <option value="Caçador de Relíquias">Caçador de Relíquias</option>
+                <option value="Mestre dos RPGs">Mestre dos RPGs</option>
+                <option value="Lenda da Nebula">Lenda da Nebula</option>
+                <option value="Colecionador Indie">Colecionador Indie</option>
+                <option value="Estrategista Supremo">Estrategista Supremo</option>
+              </select>
+
+              <label for="perfil-input-genero">GÊNERO FAVORITO</label>
+              <select id="perfil-input-genero" class="steam-select-dark">
+                <option value="RPG">RPG</option>
+                <option value="Ação">Ação</option>
+                <option value="JRPG">JRPG</option>
+                <option value="Indie">Indie</option>
+                <option value="Estratégia">Estratégia</option>
+                <option value="Anime">Anime</option>
+                <option value="Mundo aberto">Mundo Aberto</option>
+              </select>
+
+              <label for="perfil-input-discord">NICK / DISCORD (OPCIONAL)</label>
+              <input type="text" id="perfil-input-discord" maxlength="40" placeholder="Ex: user#0001 ou @seuuser">
+
+              <label for="perfil-input-bio">BIO / FRASE DE PERFIL</label>
+              <textarea id="perfil-input-bio" rows="3" maxlength="180" class="steam-textarea-dark" placeholder="Conte um pouco sobre seus jogos favoritos..."></textarea>
+
+              <div style="display: flex; gap: 0.75rem; margin-top: 0.75rem; flex-wrap: wrap;">
+                <button type="submit" class="btn-steam-green">Salvar Alterações</button>
+                <button type="button" id="perfil-logout-btn" class="btn-danger hidden">Sair da Conta</button>
+                <a href="login.html" id="perfil-login-link" class="btn-steam-blue-solid">Iniciar Sessão</a>
+              </div>
+              <p id="perfil-feedback" class="feedback-msg"></p>
+            </form>
+          </div>
+
+          <!-- Coluna Direita: Estatísticas, Buscar Amigos, Insígnias e Vitrine -->
+          <div class="profile-side-widgets">
+            
+            <!-- Estatísticas da Conta -->
+            <div class="steam-auth-box">
+              <h3>ESTATÍSTICAS DA CONTA</h3>
+              <div class="profile-stats-grid">
+                <div class="stat-pill">
+                  <strong id="perfil-jogos-count">0</strong>
+                  <span>Jogos</span>
+                </div>
+                <div class="stat-pill">
+                  <strong id="perfil-amigos-count">0</strong>
+                  <span>Amigos</span>
+                </div>
+                <div class="stat-pill">
+                  <strong id="perfil-badges-count">1</strong>
+                  <span>Insígnias</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Buscar Jogadores & Amigos -->
+            <div class="steam-auth-box">
+              <div class="section-heading-row" style="margin-bottom: 0.25rem;">
+                <h3>BUSCAR JOGADORES & AMIGOS</h3>
+                <span class="active-filter-badge" id="amigos-online-badge">0 amigos</span>
+              </div>
+              
+              <div class="friend-search-bar">
+                <input type="search" id="buscar-jogador-input" placeholder="Buscar jogador por nome ou @nick...">
+              </div>
+
+              <!-- Resultados da busca / Sugestões -->
+              <div class="friends-subsection">
+                <span class="friends-sublabel" id="busca-jogadores-label">JOGADORES NA NEBULA</span>
+                <div id="lista-jogadores-busca" class="friends-list-box"></div>
+              </div>
+
+              <!-- Meus Amigos Adicionados -->
+              <div class="friends-subsection" style="margin-top: 0.75rem;">
+                <span class="friends-sublabel">MEUS AMIGOS & PEDIDOS</span>
+                <div id="lista-meus-amigos" class="friends-list-box">
+                  <p class="sub-info-text" style="margin: 0; font-size: 0.8rem;">Você ainda não adicionou amigos.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Insígnias / Conquistas -->
+            <div class="steam-auth-box">
+              <h3>INSÍGNIAS NEBULA</h3>
+              <div class="badges-showcase-grid">
+                <div class="badge-item unlocked" id="badge-pioneiro">
+                  <span class="badge-icon">🚀</span>
+                  <div>
+                    <strong>Pioneiro Nebula</strong>
+                    <span>Entrou na plataforma</span>
+                  </div>
+                </div>
+                <div class="badge-item" id="badge-colecionador">
+                  <span class="badge-icon">📚</span>
+                  <div>
+                    <strong>Primeiro Jogo</strong>
+                    <span>Adquiriu 1+ jogo na biblioteca</span>
+                  </div>
+                </div>
+                <div class="badge-item" id="badge-social">
+                  <span class="badge-icon">🤝</span>
+                  <div>
+                    <strong>Jogador Social</strong>
+                    <span>Adicionou 1+ amigo na Nebula</span>
+                  </div>
+                </div>
+                <div class="badge-item" id="badge-veterano">
+                  <span class="badge-icon">👑</span>
+                  <div>
+                    <strong>Colecionador</strong>
+                    <span>Possui 5+ jogos na conta</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Vitrine de Jogos Recentes -->
+            <div class="steam-auth-box">
+              <h3>VITRINE DA BIBLIOTECA</h3>
+              <div id="perfil-recent-games" class="perfil-recent-list">
+                <p class="sub-info-text" style="margin: 0;">Nenhum jogo na biblioteca ainda.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: SOBRE -->
       <section id="view-sobre" class="page-view">
         <div class="steam-auth-box">
           <h3>SOBRE A NEBULA GAMES</h3>
@@ -345,6 +538,15 @@
             Plataforma digital inspirada na Steam criada por <strong>Aylla Amorim</strong> como Projeto Integrador Full-Stack 
             (HTML5, CSS3, JavaScript, Node.js, Express, Prisma ORM e MySQL).
           </p>
+
+          <form id="form-contato" style="margin-top: 24px; display: flex; flex-direction: column; gap: 12px; max-width: 500px;">
+            <h3 style="margin: 0; color: #fff; font-size: 1.1rem;">Fale Conosco</h3>
+            <input type="text" id="contato-nome" placeholder="Seu nome" required style="padding: 10px; border-radius: 4px; border: 1px solid #2a475e; background: #101822; color: #fff;">
+            <input type="email" id="contato-email" placeholder="Seu e-mail" required style="padding: 10px; border-radius: 4px; border: 1px solid #2a475e; background: #101822; color: #fff;">
+            <textarea id="contato-mensagem" rows="4" placeholder="Escreva sua mensagem..." required style="padding: 10px; border-radius: 4px; border: 1px solid #2a475e; background: #101822; color: #fff; resize: vertical;"></textarea>
+            <button type="submit" style="padding: 10px 18px; border: none; border-radius: 4px; background: #1a9fff; color: #fff; font-weight: bold; cursor: pointer; align-self: flex-start;">Enviar Mensagem</button>
+            <p id="contato-feedback" style="margin: 4px 0 0; font-size: 0.95rem;"></p>
+          </form>
         </div>
       </section>
 

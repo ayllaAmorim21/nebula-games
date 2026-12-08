@@ -1,0 +1,75 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id             Int           @id @default(autoincrement())
+  nome           String
+  email          String        @unique
+  senha          String
+  pais           String?       @default("Brasil")
+  avatar         String?       @db.LongText
+  bio            String?       @db.Text
+  titulo         String?       @default("Explorador Iniciante")
+  generoFavorito String?       @default("RPG")
+  discord        String?
+  criadoEm       DateTime      @default(now())
+  biblioteca     LibraryItem[]
+  amigosEnviados Friendship[]  @relation("Solicitante")
+  amigosRecebidos Friendship[] @relation("Destinatario")
+}
+
+model Game {
+  id          Int           @id @default(autoincrement())
+  title       String        @unique
+  description String        @db.Text
+  genre       String
+  coverImage  String
+  rating      Float?        @default(9.0)
+  price       Float         @default(0)
+  owners      LibraryItem[]
+}
+
+model LibraryItem {
+  id         Int      @id @default(autoincrement())
+  userId     Int
+  gameId     Int
+  acquiredAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  game Game @relation(fields: [gameId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, gameId])
+}
+
+model Friendship {
+  id             Int      @id @default(autoincrement())
+  solicitanteId  Int
+  destinatarioId Int
+  status         String   @default("pendente") // "pendente" ou "aceito"
+  criadoEm       DateTime @default(now())
+
+  solicitante  User @relation("Solicitante", fields: [solicitanteId], references: [id], onDelete: Cascade)
+  destinatario User @relation("Destinatario", fields: [destinatarioId], references: [id], onDelete: Cascade)
+
+  @@unique([solicitanteId, destinatarioId])
+}
+
+model ContactMessage {
+  id        Int      @id @default(autoincrement())
+  nome      String
+  email     String
+  mensagem  String   @db.Text
+  createdAt DateTime @default(now())
+}

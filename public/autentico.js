@@ -3,30 +3,61 @@ const feedback = document.getElementById('auth-feedback');
 // --- Lógica da página login.html ---
 const formLoginPage = document.getElementById('form-login-page');
 if (formLoginPage) {
-  formLoginPage.addEventListener('submit', (e) => {
+  formLoginPage.addEventListener('submit', async (e) => {
     e.preventDefault();
     const dados = Object.fromEntries(new FormData(formLoginPage).entries());
 
-    // Verifica se já existe conta salva ou extrai o nome do e-mail
-    const contaSalva = JSON.parse(localStorage.getItem('nebula_conta_registrada'));
-    const nome = contaSalva && contaSalva.email === dados.email
-      ? contaSalva.nome
-      : dados.email.split('@')[0];
+    feedback.style.color = '#66c0f4';
+    feedback.textContent = 'A iniciar sessão...';
 
-    localStorage.setItem('nebula_usuario', JSON.stringify({ nome, email: dados.email }));
-    feedback.style.color = '#a4d007';
-    feedback.textContent = 'Sessão iniciada! Redirecionando para a loja...';
+    try {
+      const resposta = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: dados.email,
+          password: dados.senha,
+        }),
+      });
 
-    setTimeout(() => {
-      window.location.href = 'index.html#loja';
-    }, 800);
+      const resultado = await resposta.json();
+
+      if (!resposta.ok || !resultado.ok) {
+        feedback.style.color = '#ff5c5c';
+        feedback.textContent = resultado.error || resultado.message || 'E-mail ou palavra-passe inválidos.';
+        return;
+      }
+
+      // Guarda o token JWT e os dados do utilizador no formato que o script.js espera
+      if (resultado.token) {
+        localStorage.setItem('nebula_token', resultado.token);
+      }
+
+      const usuarioSalvo = {
+        id: resultado.user?.id,
+        nome: resultado.user?.name || dados.email.split('@')[0],
+        email: resultado.user?.email || dados.email,
+      };
+      localStorage.setItem('nebula_usuario', JSON.stringify(usuarioSalvo));
+
+      feedback.style.color = '#a4d007';
+      feedback.textContent = 'Sessão iniciada! A redirecionar para a loja...';
+
+      setTimeout(() => {
+        window.location.href = 'index.html#loja';
+      }, 800);
+    } catch (erro) {
+      console.error('Erro no login:', erro);
+      feedback.style.color = '#ff5c5c';
+      feedback.textContent = 'Erro de ligação ao servidor.';
+    }
   });
 }
 
 // --- Lógica da página cadastro.html ---
 const formCadastroPage = document.getElementById('form-cadastro-page');
 if (formCadastroPage) {
-  formCadastroPage.addEventListener('submit', (e) => {
+  formCadastroPage.addEventListener('submit', async (e) => {
     e.preventDefault();
     const dados = Object.fromEntries(new FormData(formCadastroPage).entries());
 
@@ -36,15 +67,50 @@ if (formCadastroPage) {
       return;
     }
 
-    const novoUsuario = { nome: dados.nome, email: dados.email, pais: dados.pais };
-    localStorage.setItem('nebula_conta_registrada', JSON.stringify(novoUsuario));
-    localStorage.setItem('nebula_usuario', JSON.stringify(novoUsuario));
+    feedback.style.color = '#66c0f4';
+    feedback.textContent = 'A criar conta...';
 
-    feedback.style.color = '#a4d007';
-    feedback.textContent = `Conta criada com sucesso, ${dados.nome}! Entrando na loja...`;
+    try {
+      const resposta = await fetch('/api/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: dados.nome,
+          email: dados.email,
+          password: dados.senha,
+        }),
+      });
 
-    setTimeout(() => {
-      window.location.href = 'index.html#loja';
-    }, 900);
+      const resultado = await resposta.json();
+
+      if (!resposta.ok || !resultado.ok) {
+        feedback.style.color = '#ff5c5c';
+        feedback.textContent = resultado.error || resultado.message || 'Não foi possível criar a conta.';
+        return;
+      }
+
+      if (resultado.token) {
+        localStorage.setItem('nebula_token', resultado.token);
+      }
+
+      const novoUsuario = {
+        id: resultado.user?.id,
+        nome: resultado.user?.name || dados.nome,
+        email: resultado.user?.email || dados.email,
+        pais: dados.pais,
+      };
+      localStorage.setItem('nebula_usuario', JSON.stringify(novoUsuario));
+
+      feedback.style.color = '#a4d007';
+      feedback.textContent = `Conta criada com sucesso, ${novoUsuario.nome}! A entrar na loja...`;
+
+      setTimeout(() => {
+        window.location.href = 'index.html#loja';
+      }, 900);
+    } catch (erro) {
+      console.error('Erro no cadastro:', erro);
+      feedback.style.color = '#ff5c5c';
+      feedback.textContent = 'Erro de ligação ao servidor.';
+    }
   });
 }

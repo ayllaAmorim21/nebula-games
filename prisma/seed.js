@@ -154,7 +154,7 @@ const games = [
     title: 'Guerra Neon',
     genre: 'Ação',
     description: 'Sobreviva a batalhas futuristas em uma metrópole dominada por gangues tecnológicas.',
-    coverImage: 'images/guerra_neon_capa.jpg',
+    coverImage: 'images/guerra_neon_capa.png',
     rating: 9.2,
   },
   {

@@ -353,8 +353,8 @@ const jogosCatalogo = [
     categoria: 'Ação',
     preco: 39.90,
     descricao: 'Sobreviva a batalhas futuristas em uma metrópole dominada por gangues tecnológicas.',
-    imagem: 'images/guerra_neon_capa.jpg',
-    imagens: ['images/guerra_neon_capa.jpg', 'images/guerra_neon_cena1.png', 'images/guerra_neon_cena2.png', 'images/guerra_neon_cena3.png'],
+    imagem: 'images/guerra_neon_capa.png',
+    imagens: ['images/guerra_neon_capa.png', 'images/guerra_neon_cena1.png', 'images/guerra_neon_cena2.png', 'images/guerra_neon_cena3.png'],
   },
   {
     id: 23,
